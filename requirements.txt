@@ -1,0 +1,24 @@
+# --- Étape 1 : données & tokenizer (installable en local, sans GPU) ---
+datasets>=3.0
+transformers>=4.46
+pandas
+matplotlib
+seaborn
+pyyaml
+jupyter
+
+# --- Étapes 2-4 : modèle & fine-tuning (GPU : Colab / Kaggle) ---
+torch
+accelerate
+peft
+trl
+bitsandbytes
+
+# --- Étape 4 : évaluation ---
+evaluate
+sacrebleu
+rouge-score
+bert-score
+
+# --- Étape 5 : inférence (GPU Linux uniquement) ---
+# vllm   # à installer séparément sur la machine GPU

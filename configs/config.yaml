@@ -1,0 +1,20 @@
+# Configuration centrale du projet : un seul endroit pour modifier les paramètres.
+
+project:
+  seed: 42
+
+data:
+  dataset_name: "bitext/Bitext-customer-support-llm-chatbot-training-dataset"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  split: { train: 0.8, validation: 0.1, test: 0.1 }
+  system_prompt: >-
+    You are a helpful and professional customer support assistant for an
+    e-commerce company. Answer clearly and accurately about orders, payments,
+    refunds, deliveries and account management.
+
+model:
+  name: "Qwen/Qwen2.5-1.5B-Instruct"
+  max_seq_length: 512   # 99 % des conversations < 416 tokens, 6 seulement > 512 (étape 1.8)
+
+# Les sections lora / qlora / training seront remplies aux étapes 3 et 4.

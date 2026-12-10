@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Données et artefacts lourds (on garde la structure via .gitkeep)
+data/raw/*
+data/processed/*
+outputs/*
+!**/.gitkeep
+
+# Secrets
+.env
