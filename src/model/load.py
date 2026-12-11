@@ -5,7 +5,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from src.config import load_config
 
 
-def load_model(name: str | None = None):
+def load_model(name: str | None = None, quantization_config=None):
     name = name or load_config()["model"]["name"]
     tokenizer = AutoTokenizer.from_pretrained(name)
 
@@ -19,5 +19,8 @@ def load_model(name: str | None = None):
         # (tenseurs "meta") quand la RAM manque -> l'entraînement est alors impossible.
         dtype, device_map = torch.bfloat16, "auto"
 
-    model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype, device_map=device_map)
+    # quantization_config : BitsAndBytesConfig pour QLoRA (étape 4), None = modèle complet
+    model = AutoModelForCausalLM.from_pretrained(
+        name, dtype=dtype, device_map=device_map, quantization_config=quantization_config
+    )
     return model, tokenizer
